@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book a Room - Grand Hotel</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">🏨 Grand Hotel</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/user">Book a Room</a></li>
+        <li><a href="/admin">Admin Portal</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom: 2rem; font-size: 2rem;">Book Your Room</h1>
+
+    <!-- Search Form -->
+    <div class="card">
+      <h2 class="card-header">Search Available Rooms</h2>
+      <form id="searchForm">
+        <div class="grid grid-3">
+          <div class="form-group">
+            <label class="form-label">Check-in Date</label>
+            <input type="date" id="checkInDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Check-out Date</label>
+            <input type="date" id="checkOutDate" class="form-input" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Room Type</label>
+            <select id="roomType" class="form-select">
+              <option value="">All Types</option>
+              <option value="single">Single</option>
+              <option value="double">Double</option>
+              <option value="suite">Suite</option>
+              <option value="deluxe">Deluxe</option>
+              <option value="presidential">Presidential</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Search Rooms</button>
+      </form>
+    </div>
+
+    <!-- Available Rooms -->
+    <div id="roomsContainer">
+      <h2 style="margin: 2rem 0 1rem;">Available Rooms</h2>
+      <div id="roomsList" class="grid grid-3">
+        <div class="loading">Loading rooms...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Booking Modal -->
+  <div id="bookingModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeBookingModal()">&times;</span>
+      <h2 class="modal-header">Complete Your Booking</h2>
+      
+      <div id="selectedRoomInfo" style="background: var(--light-bg); padding: 1rem; border-radius: 6px; margin-bottom: 1.5rem;">
+        <!-- Room info will be inserted here -->
+      </div>
+
+      <form id="bookingForm">
+        <input type="hidden" id="selectedRoomId">
+        
+        <h3 style="margin-bottom: 1rem;">Guest Information</h3>
+        
+        <div class="form-group">
+          <label class="form-label">Full Name *</label>
+          <input type="text" id="guestName" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" id="guestEmail" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Phone *</label>
+          <input type="tel" id="guestPhone" class="form-input" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" id="guestAddress" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">ID Number</label>
+          <input type="text" id="guestIdNumber" class="form-input">
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Number of Guests *</label>
+          <input type="number" id="numGuests" class="form-input" min="1" required>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Special Requests</label>
+          <textarea id="specialRequests" class="form-textarea" placeholder="Any special requirements or requests..."></textarea>
+        </div>
+
+        <h3 style="margin: 1.5rem 0 1rem;">Payment Information</h3>
+
+        <div class="form-group">
+          <label class="form-label">Payment Method *</label>
+          <select id="paymentMethod" class="form-select" required>
+            <option value="">Select payment method</option>
+            <option value="credit_card">Credit Card</option>
+            <option value="debit_card">Debit Card</option>
+            <option value="cash">Cash</option>
+            <option value="bank_transfer">Bank Transfer</option>
+            <option value="online">Online Payment</option>
+          </select>
+        </div>
+
+        <div id="totalPriceDisplay" style="background: var(--primary-color); color: white; padding: 1rem; border-radius: 6px; margin-bottom: 1rem; text-align: center;">
+          <div style="font-size: 0.875rem; opacity: 0.9;">Total Amount</div>
+          <div id="totalPrice" style="font-size: 2rem; font-weight: 700;">$0.00</div>
+        </div>
+
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Confirm Booking</button>
+          <button type="button" class="btn btn-outline" onclick="closeBookingModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/user.js"></script>
+</body>
+</html>
+

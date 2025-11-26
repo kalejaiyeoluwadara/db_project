@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard - Grand Hotel</title>
+  <link rel="stylesheet" href="/styles/main.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <a href="/" class="nav-brand">🏨 Grand Hotel Admin</a>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/user">User Portal</a></li>
+        <li><a href="/admin">Dashboard</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <div class="container">
+    <h1 style="margin-bottom: 2rem; font-size: 2rem;">Admin Dashboard</h1>
+
+    <!-- Statistics -->
+    <div id="statsContainer" class="grid grid-4" style="margin-bottom: 2rem;">
+      <div class="stat-card">
+        <div class="stat-label">Total Rooms</div>
+        <div class="stat-value" id="statTotalRooms">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Available Rooms</div>
+        <div class="stat-value" id="statAvailableRooms" style="color: var(--secondary-color);">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Occupied Rooms</div>
+        <div class="stat-value" id="statOccupiedRooms" style="color: var(--danger-color);">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Total Guests</div>
+        <div class="stat-value" id="statTotalGuests">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Today's Check-ins</div>
+        <div class="stat-value" id="statTodayCheckIns">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Today's Check-outs</div>
+        <div class="stat-value" id="statTodayCheckOuts">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Reservations</div>
+        <div class="stat-value" id="statActiveReservations">-</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Monthly Revenue</div>
+        <div class="stat-value" id="statMonthlyRevenue" style="color: var(--secondary-color);">-</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="card">
+      <div style="display: flex; gap: 1rem; border-bottom: 2px solid var(--border-color); margin-bottom: 1.5rem;">
+        <button class="tab-btn active" onclick="switchTab('reservations')">Reservations</button>
+        <button class="tab-btn" onclick="switchTab('rooms')">Rooms</button>
+        <button class="tab-btn" onclick="switchTab('guests')">Guests</button>
+        <button class="tab-btn" onclick="switchTab('payments')">Payments</button>
+      </div>
+
+      <!-- Reservations Tab -->
+      <div id="reservationsTab" class="tab-content active">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 class="card-header" style="margin: 0;">Reservations</h2>
+          <button class="btn btn-primary" onclick="openAddReservationModal()">+ New Reservation</button>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Guest</th>
+                <th>Room</th>
+                <th>Check-in</th>
+                <th>Check-out</th>
+                <th>Guests</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="reservationsTableBody">
+              <tr><td colspan="9" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Rooms Tab -->
+      <div id="roomsTab" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 class="card-header" style="margin: 0;">Rooms</h2>
+          <button class="btn btn-primary" onclick="openAddRoomModal()">+ Add Room</button>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>Room #</th>
+                <th>Type</th>
+                <th>Price/Night</th>
+                <th>Capacity</th>
+                <th>Status</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="roomsTableBody">
+              <tr><td colspan="6" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Guests Tab -->
+      <div id="guestsTab" class="tab-content">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+          <h2 class="card-header" style="margin: 0;">Guests</h2>
+          <button class="btn btn-primary" onclick="openAddGuestModal()">+ Add Guest</button>
+        </div>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Phone</th>
+                <th>Registered</th>
+                <th>Actions</th>
+              </tr>
+            </thead>
+            <tbody id="guestsTableBody">
+              <tr><td colspan="6" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Payments Tab -->
+      <div id="paymentsTab" class="tab-content">
+        <h2 class="card-header">Payments</h2>
+        <div class="table-container">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Reservation</th>
+                <th>Guest</th>
+                <th>Amount</th>
+                <th>Method</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody id="paymentsTableBody">
+              <tr><td colspan="7" class="loading">Loading...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Room Modal -->
+  <div id="roomModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeRoomModal()">&times;</span>
+      <h2 class="modal-header" id="roomModalTitle">Add Room</h2>
+      <form id="roomForm">
+        <input type="hidden" id="roomId">
+        <div class="form-group">
+          <label class="form-label">Room Number *</label>
+          <input type="text" id="roomNumber" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Room Type *</label>
+          <select id="roomTypeInput" class="form-select" required>
+            <option value="">Select type</option>
+            <option value="single">Single</option>
+            <option value="double">Double</option>
+            <option value="suite">Suite</option>
+            <option value="deluxe">Deluxe</option>
+            <option value="presidential">Presidential</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Price per Night *</label>
+          <input type="number" id="roomPrice" class="form-input" step="0.01" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Capacity *</label>
+          <input type="number" id="roomCapacity" class="form-input" min="1" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Status *</label>
+          <select id="roomStatus" class="form-select" required>
+            <option value="available">Available</option>
+            <option value="occupied">Occupied</option>
+            <option value="maintenance">Maintenance</option>
+            <option value="cleaning">Cleaning</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Description</label>
+          <textarea id="roomDescription" class="form-textarea"></textarea>
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Save</button>
+          <button type="button" class="btn btn-outline" onclick="closeRoomModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Guest Modal -->
+  <div id="guestModal" class="modal">
+    <div class="modal-content">
+      <span class="modal-close" onclick="closeGuestModal()">&times;</span>
+      <h2 class="modal-header" id="guestModalTitle">Add Guest</h2>
+      <form id="guestForm">
+        <input type="hidden" id="guestId">
+        <div class="form-group">
+          <label class="form-label">Name *</label>
+          <input type="text" id="guestNameInput" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Email *</label>
+          <input type="email" id="guestEmailInput" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Phone *</label>
+          <input type="tel" id="guestPhoneInput" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Address</label>
+          <input type="text" id="guestAddressInput" class="form-input">
+        </div>
+        <div class="form-group">
+          <label class="form-label">ID Number</label>
+          <input type="text" id="guestIdNumberInput" class="form-input">
+        </div>
+        <div style="display: flex; gap: 1rem;">
+          <button type="submit" class="btn btn-primary" style="flex: 1;">Save</button>
+          <button type="button" class="btn btn-outline" onclick="closeGuestModal()">Cancel</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <style>
+    .tab-btn {
+      padding: 0.75rem 1.5rem;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      font-weight: 500;
+      color: var(--text-secondary);
+      border-bottom: 2px solid transparent;
+      transition: all 0.3s;
+    }
+    .tab-btn:hover {
+      color: var(--primary-color);
+    }
+    .tab-btn.active {
+      color: var(--primary-color);
+      border-bottom-color: var(--primary-color);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+  </style>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
+

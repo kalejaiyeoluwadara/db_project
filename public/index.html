@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hotel Management System</title>
+    <link rel="stylesheet" href="/styles/main.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <nav class="navbar">
+      <div class="nav-container">
+        <a href="/" class="nav-brand">🏨 Grand Hotel</a>
+        <ul class="nav-links">
+          <li><a href="/">Home</a></li>
+          <li><a href="/user">Book a Room</a></li>
+          <li><a href="/admin">Admin Portal</a></li>
+        </ul>
+      </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container">
+        <h1 class="hero-title">Welcome to Grand Hotel</h1>
+        <p class="hero-subtitle">
+          Experience luxury and comfort in the heart of the city
+        </p>
+        <a
+          href="/user"
+          class="btn btn-primary"
+          style="font-size: 1.125rem; padding: 0.875rem 2rem"
+          >Book Your Stay</a
+        >
+      </div>
+    </section>
+
+    <!-- Features Section -->
+    <div class="container">
+      <div class="grid grid-3">
+        <div class="card" style="text-align: center">
+          <div style="font-size: 3rem; margin-bottom: 1rem">🛏️</div>
+          <h3 class="card-header">Comfortable Rooms</h3>
+          <p style="color: var(--text-secondary)">
+            Choose from our wide selection of rooms, from cozy singles to
+            luxurious presidential suites.
+          </p>
+        </div>
+
+        <div class="card" style="text-align: center">
+          <div style="font-size: 3rem; margin-bottom: 1rem">⚡</div>
+          <h3 class="card-header">Instant Booking</h3>
+          <p style="color: var(--text-secondary)">
+            Book your room instantly with our easy-to-use online reservation
+            system.
+          </p>
+        </div>
+
+        <div class="card" style="text-align: center">
+          <div style="font-size: 3rem; margin-bottom: 1rem">💳</div>
+          <h3 class="card-header">Secure Payments</h3>
+          <p style="color: var(--text-secondary)">
+            Multiple payment options with secure transaction processing.
+          </p>
+        </div>
+      </div>
+
+      <!-- Room Types Preview -->
+      <div class="card" style="margin-top: 2rem">
+        <h2 class="card-header">Our Room Types</h2>
+        <div class="grid grid-4">
+          <div style="text-align: center; padding: 1rem">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem">🛏️</div>
+            <h4>Single Room</h4>
+            <p style="color: var(--text-secondary); font-size: 0.875rem">
+              From $50/night
+            </p>
+          </div>
+          <div style="text-align: center; padding: 1rem">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem">🛏️🛏️</div>
+            <h4>Double Room</h4>
+            <p style="color: var(--text-secondary); font-size: 0.875rem">
+              From $80/night
+            </p>
+          </div>
+          <div style="text-align: center; padding: 1rem">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem">✨</div>
+            <h4>Suite</h4>
+            <p style="color: var(--text-secondary); font-size: 0.875rem">
+              From $150/night
+            </p>
+          </div>
+          <div style="text-align: center; padding: 1rem">
+            <div style="font-size: 2.5rem; margin-bottom: 0.5rem">👑</div>
+            <h4>Presidential</h4>
+            <p style="color: var(--text-secondary); font-size: 0.875rem">
+              From $500/night
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Call to Action -->
+      <div
+        class="card"
+        style="
+          background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+          color: white;
+          text-align: center;
+          padding: 3rem;
+          margin-top: 2rem;
+        "
+      >
+        <h2 style="margin-bottom: 1rem; font-size: 2rem">
+          Ready to Book Your Stay?
+        </h2>
+        <p style="margin-bottom: 2rem; font-size: 1.125rem; opacity: 0.9">
+          Join thousands of satisfied guests who have experienced our
+          hospitality
+        </p>
+        <a
+          href="/user"
+          class="btn"
+          style="
+            background: white;
+            color: var(--primary-color);
+            font-size: 1rem;
+            padding: 0.875rem 2rem;
+          "
+          >Start Booking Now</a
+        >
+      </div>
+    </div>
+
+    <script src="/js/api.js"></script>
+  </body>
+</html>
